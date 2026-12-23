@@ -48,7 +48,7 @@ The splits already exclude windows with unreliable skeletons or almost no motion
 
 ## Evaluation
 
-Download `vcr.pth` from the release page into `checkpoints/`, then run:
+Pretrained weights will be linked here shortly. Put `vcr.pth` into `checkpoints/`, then run:
 
 ```bash
 python evaluate.py --checkpoint checkpoints/vcr.pth
@@ -86,3 +86,7 @@ The default configuration follows the paper: AdamW, learning rate 5e-4, batch si
 The denoiser is adapted from [Diffusion Policy](https://github.com/real-stanford/diffusion_policy);
 see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The data comes from
 [EgoExo4D](https://ego-exo4d-data.org/).
+
+## License
+
+The code is released under the [MIT License](LICENSE). EgoExo4D is subject to its own license.
