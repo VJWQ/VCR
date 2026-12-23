@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+checkpoints/
+outputs/
+data/samples/
+data/h5*/
+*.npz
+*.h5
+*.pth

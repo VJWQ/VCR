@@ -1,0 +1,7 @@
+{
+  "data": {"sample_dir": "data/samples", "split_dir": "data/splits", "num_workers": 12},
+  "model": {"obs_steps": 10, "pred_steps": 10, "state_dim": 28},
+  "diffusion": {"steps": 100},
+  "train": {"epochs": 400, "batch_size": 384, "lr": 5e-4, "weight_decay": 0.01, "warmup_steps": 500,
+            "eval_every": 50, "seed": 0}
+}
