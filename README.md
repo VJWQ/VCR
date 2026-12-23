@@ -48,9 +48,11 @@ The splits already exclude windows with unreliable skeletons or almost no motion
 
 ## Evaluation
 
-Pretrained weights will be linked here shortly. Put `vcr.pth` into `checkpoints/`, then run:
+Download the [pretrained weights](https://huggingface.co/vixj/VCR) and evaluate:
 
 ```bash
+pip install -U huggingface_hub
+hf download vixj/VCR vcr.pth --local-dir checkpoints
 python evaluate.py --checkpoint checkpoints/vcr.pth
 ```
 
