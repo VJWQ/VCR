@@ -1,12 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description"
-        content="VCR learns predictive visuomotor coordination from egocentric visual and kinematic observations.">
-  <meta name="keywords" content="VCR, visuomotor coordination, egocentric vision, motion forecasting">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VCR: Learning Predictive Visuomotor Coordination</title>
+  <title>VCR: Learning Predictive Visuomotor Coordination | CVPR 2026 Findings</title>
+  <meta name="description" content="VCR jointly forecasts head pose, 3D gaze and upper-body motion from egocentric video and body kinematics on EgoExo4D.">
+  <link rel="canonical" href="https://vjwq.github.io/VCR/">
+  <meta property="og:title" content="VCR: Learning Predictive Visuomotor Coordination | CVPR 2026 Findings">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VCR">
+  <meta property="og:url" content="https://vjwq.github.io/VCR/">
+  <meta property="og:description" content="VCR jointly forecasts head pose, 3D gaze and upper-body motion from egocentric video and body kinematics on EgoExo4D.">
+  <meta property="og:image" content="https://vjwq.github.io/VCR/preview.jpg">
+  <meta property="og:image:alt" content="VCR forecasts of head pose, gaze and upper-body motion">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VCR: Learning Predictive Visuomotor Coordination | CVPR 2026 Findings">
+  <meta name="twitter:description" content="VCR jointly forecasts head pose, 3D gaze and upper-body motion from egocentric video and body kinematics on EgoExo4D.">
+  <meta name="twitter:image" content="https://vjwq.github.io/VCR/preview.jpg">
+  <meta name="twitter:image:alt" content="VCR forecasts of head pose, gaze and upper-body motion">
+  <meta name="citation_title" content="Learning Predictive Visuomotor Coordination">
+  <meta name="citation_author" content="Jia, Wenqi">
+  <meta name="citation_author" content="Lai, Bolin">
+  <meta name="citation_author" content="Cao, Xu">
+  <meta name="citation_author" content="Liu, Miao">
+  <meta name="citation_author" content="Xu, Danfei">
+  <meta name="citation_author" content="Rehg, James M.">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Findings">
+  <meta name="citation_arxiv_id" content="2503.23300">
+  <meta name="citation_abstract_html_url" content="https://vjwq.github.io/VCR/">
+  <meta name="citation_firstpage" content="3609">
+  <meta name="citation_lastpage" content="3619">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Learning Predictive Visuomotor Coordination",
+  "headline": "Learning Predictive Visuomotor Coordination",
+  "alternateName": "VCR",
+  "description": "VCR jointly forecasts head pose, 3D gaze and upper-body motion from egocentric video and body kinematics on EgoExo4D.",
+  "url": "https://vjwq.github.io/VCR/",
+  "inLanguage": "en",
+  "sameAs": [
+    "https://openaccess.thecvf.com/content/CVPR2026F/html/Jia_Learning_Predictive_Visuomotor_Coordination_CVPRF_2026_paper.html",
+    "https://arxiv.org/abs/2503.23300"
+  ],
+  "image": "https://vjwq.github.io/VCR/preview.jpg",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Wenqi Jia",
+      "url": "https://vjwq.github.io/"
+    },
+    {
+      "@type": "Person",
+      "name": "Bolin Lai"
+    },
+    {
+      "@type": "Person",
+      "name": "Xu Cao"
+    },
+    {
+      "@type": "Person",
+      "name": "Miao Liu"
+    },
+    {
+      "@type": "Person",
+      "name": "Danfei Xu"
+    },
+    {
+      "@type": "Person",
+      "name": "James M. Rehg"
+    }
+  ],
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Findings 2026"
+  },
+  "datePublished": "2026",
+  "pageStart": "3609",
+  "pageEnd": "3619"
+}
+</script>
 
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
@@ -26,19 +101,12 @@
         rel="stylesheet">
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/favicon.svg">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261222">
+  <link rel="icon" type="image/jpeg" href="https://vjwq.github.io/imgs/icon1.jpg">
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
 </head>
 <body>
 
@@ -51,6 +119,7 @@
           <div class="title-wrapper">
 
           <h1 class="title is-1 publication-title">VCR: Learning Predictive Visuomotor Coordination</h1>
+          <p class="paper-venue">CVPR 2026 Findings</p>
 
 
           <div class="is-size-5 publication-authors">
@@ -67,7 +136,7 @@
               <a href="https://faculty.cc.gatech.edu/~danfei/">Danfei Xu</a><sup>2</sup>,
             </span>
             <span class="author-block">
-              <a href="https://rehg.org/">James M. Rehg</a><sup>1</sup>,
+              <a href="https://rehg.org/">James M. Rehg</a><sup>1</sup>
             </span>
           </div>
 
@@ -93,9 +162,15 @@
                 <a href="https://openaccess.thecvf.com/content/CVPR2026F/supplemental/Jia_Learning_Predictive_Visuomotor_CVPRF_2026_supplemental.pdf"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
-                      <i class="ai ai-arxiv"></i>
+                      <i class="fas fa-file-pdf"></i>
                   </span>
                   <span>Supp</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2503.23300" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
                 </a>
               </span>
               <!-- Video Link. -->
@@ -116,7 +191,7 @@
                   <span class="icon">
                       <i class="fab fa-github"></i>
                   </span>
-                  <span>Code</span>
+                  <span>Code (coming soon)</span>
                 </span>
               </span>
             </div>
@@ -387,16 +462,18 @@
 
 <section class="section bottom-bg-section" id="BibTeX">
   <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code>
-      @inproceedings{jia2026learning,
-      title={Learning predictive visuomotor coordination},
-      author={Jia, Wenqi and Lai, Bolin and Cao, Xu and Liu, Miao and Xu, Danfei and Rehg, James M},
-      booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
-      pages={3609--3619},
-      year={2026}
-    }
-  </code></pre>
+    <div class="cite-row">
+      <h2 class="title">BibTeX</h2>
+      <button id="copy-bib" type="button" aria-live="polite">Copy BibTeX</button>
+    </div>
+    <pre id="bib"><code>@inproceedings{jia2026learning,
+  title = {Learning Predictive Visuomotor Coordination},
+  author = {Jia, Wenqi and Lai, Bolin and Cao, Xu and Liu, Miao and Xu, Danfei and Rehg, James M.},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Findings},
+  year = {2026},
+  pages = {3609--3619},
+  url = {https://openaccess.thecvf.com/content/CVPR2026F/html/Jia_Learning_Predictive_Visuomotor_Coordination_CVPRF_2026_paper.html}
+}</code></pre>
   </div>
 </section>
 
@@ -570,5 +647,22 @@
   });
 </script>
 
+<script>
+  document.getElementById('copy-bib').addEventListener('click', async function () {
+    const code = document.getElementById('bib');
+    try {
+      await navigator.clipboard.writeText(code.textContent.trim());
+      this.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      this.textContent = 'Selected · Copy manually';
+    }
+    setTimeout(() => { this.textContent = 'Copy BibTeX'; }, 2200);
+  });
+</script>
 </body>
 </html>
